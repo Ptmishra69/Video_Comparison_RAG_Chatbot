@@ -20,4 +20,25 @@ A production-quality RAG application for comparing YouTube videos and Instagram 
 - [Folder Structure](docs/folder_structure.md)
 
 ## Quickstart
-*(To be added)*
+1. Set up your `.env` based on `.env.example`.
+2. Backend:
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   uvicorn main:app --reload
+   ```
+3. Frontend:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+## Day 1 Features
+- **Video Ingestion System**: Built a complete data ingestion pipeline for YouTube and Instagram Reels.
+- **Frontend URL Input**: A Next.js UI component with validation and loading states to enter and analyze URLs.
+- **Backend Services**: FastAPI backend using `yt-dlp` and `youtube-transcript-api` to robustly extract metadata (views, likes, etc.) and complete YouTube transcripts.
+- **Normalized Response Format**: Returns a unified JSON schema for both platforms to easily supply to the LangGraph pipeline.
+
+## Known Limitations
+- Instagram scraping via `yt-dlp` is very restricted and may frequently hit rate limits or login walls. Fallback strategies using official APIs or apify are recommended for high scale.
